@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Поиск{% endblock %}
+{% block content %}
+<h2>Поиск публикаций</h2>
+<form method="get">
+    {{ filter.form.as_p }}
+    <button type="submit" class="btn">Найти</button>
+</form>
+<hr>
+{% for post in posts %}
+    <p><a href="{% url 'news_edit' post.pk %}">{{ post.title }}</a> ({{ post.author.username }}, {{ post.created_at|date:"d.m.Y" }})</p>
+{% empty %}
+    <p>Ничего не найдено.</p>
+{% endfor %}
+{% endblock %}

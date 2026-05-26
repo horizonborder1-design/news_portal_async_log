@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}News Portal{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'news_list' %}">📰 Лента</a>
+        <a href="{% url 'news_search' %}">🔍 Поиск</a>
+        
+        {% if user.is_authenticated %}
+            <span>👤 {{ user.email }}</span>
+            <a href="{% url 'news_create' %}">➕ Новость</a>
+            <a href="{% url 'article_create' %}">📄 Статья</a>
+            <a href="{% url 'become_author' %}">Стать автором</a>
+            
+            <form action="{% url 'account_logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">🚪 Выйти</button>
+            </form>
+        {% else %}
+            <a href="{% url 'account_login' %}">🔑 Вход</a>
+            <a href="{% url 'account_signup' %}">📝 Регистрация</a>
+        {% endif %}
+    </nav>
+    
+    <hr>
+    
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

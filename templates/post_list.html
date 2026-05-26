@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Лента новостей{% endblock %}
+
+{% block content %}
+<h2>Последние публикации</h2>
+
+{% if posts %}
+    {% for post in posts %}
+        <article style="margin: 20px 0; padding: 10px; border-bottom: 1px solid #ccc;">
+            <h3>{{ post.title }}</h3>
+            <p><strong>Автор:</strong> {{ post.author.username }}</p>
+            <p><strong>Дата:</strong> {{ post.created_at|date:"d.m.Y" }}</p>
+            <p>{{ post.text|truncatewords:20 }}</p>
+
+            {% if post.category %}
+                <p><strong>Категория:</strong> {{ post.category.name }}
+                    {% if user.is_authenticated %}
+                        {% if post.category.id in subscribed_categories %}
+                            <a href="{% url 'toggle_subscription' post.category.id %}" style="color: red; margin-left: 5px;">[Отписаться]</a>
+                        {% else %}
+                            <a href="{% url 'toggle_subscription' post.category.id %}" style="color: green; margin-left: 5px;">[Подписаться]</a>
+                        {% endif %}
+                    {% endif %}
+                </p>
+            {% endif %}
+        </article>
+    {% endfor %}
+{% else %}
+    <p>Публикаций пока нет.</p>
+{% endif %}
+{% endblock %}
